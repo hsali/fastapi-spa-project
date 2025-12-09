@@ -4,6 +4,8 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from . import models, schemas, auth, database
 from fastapi.middleware.cors import CORSMiddleware
+from app.trackers.registry import TRACKER_REGISTRY
+from app.schemas import TrackingResponse
 
 app = FastAPI(title="FastAPI SPA Example")
 
@@ -96,3 +98,16 @@ def hello(current_user: models.User = Depends(auth.get_current_user)):
 @app.get("/public")
 def public():
     return {"message": "This is a public (unprotected) endpoint for testing."}
+
+
+@app.get("/track/{courier}/{tracking_no}", response_model=TrackingResponse)
+def track_shipment(courier: str, tracking_no: str):
+
+    courier = courier.lower()
+
+    if courier not in TRACKER_REGISTRY:
+        raise HTTPException(status_code=404, detail="Courier not supported")
+
+    tracker = TRACKER_REGISTRY[courier]
+
+    return tracker.track(tracking_no)

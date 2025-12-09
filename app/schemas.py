@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from typing import Optional
+from typing import Optional,List
 
 
 class UserCreate(BaseModel):
@@ -25,3 +25,16 @@ class Token(BaseModel):
 class Login(BaseModel):
     username: str
     password: str
+
+
+class TrackingEvent(BaseModel):
+    date: str
+    status: str
+    location: Optional[str] = None
+
+class TrackingResponse(BaseModel):
+    courier: str
+    tracking_no: str
+    status: str
+    message: str
+    events: List[TrackingEvent]
