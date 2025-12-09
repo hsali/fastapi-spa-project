@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FastAPI SPA Example</title>
+  </head>
+  <body>
+    <h1>FastAPI SPA — Register / Login</h1>
+
+    <h2>Register</h2>
+    <form id="register-form">
+      <input name="username" placeholder="username" /> <br />
+      <input name="email" placeholder="email" /> <br />
+      <input name="password" type="password" placeholder="password" /> <br />
+      <button type="submit">Register</button>
+    </form>
+
+    <h2>Login</h2>
+    <form id="login-form">
+      <input name="username" placeholder="username" /> <br />
+      <input name="password" type="password" placeholder="password" /> <br />
+      <button type="submit">Login</button>
+    </form>
+
+    <h2>Token / Hello</h2>
+    <div id="token"></div>
+    <button id="call-hello">Call /hello</button>
+    <pre id="hello-result"></pre>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
